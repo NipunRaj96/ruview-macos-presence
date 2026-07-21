@@ -15,9 +15,6 @@ A local-only, WiFi-based presence detection system running entirely on your MacB
 - **Privacy-first dashboard:** Includes a sleek, custom React dashboard that visualizes signal activity and presence state locally.
 - **Honest reporting:** It explicitly separates actual presence detection from raw signal variance, acknowledging the limits of RSSI-only sensing.
 
-*(Placeholder for Dashboard Screenshot)*
-`![RuView Dashboard Screenshot](docs/assets/dashboard-screenshot.png)`
-
 ---
 
 ## How it works
