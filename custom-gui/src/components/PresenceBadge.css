@@ -1,0 +1,90 @@
+/* ── PresenceBadge ─────────────────────────────────────────── */
+
+.presence-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 32px;
+  text-align: center;
+  transition: box-shadow var(--transition-slow), border-color var(--transition-slow);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background radial glow behind the icon */
+.presence-badge::before {
+  content: '';
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+  transition: background var(--transition-slow);
+  z-index: 0;
+}
+
+.presence-badge--present::before { background: var(--green); }
+.presence-badge--away::before    { background: var(--red); }
+.presence-badge--uncertain::before {
+  background: var(--amber);
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+.presence-badge--offline::before { background: var(--text-muted); }
+
+.presence-badge--present { box-shadow: var(--glow-green); border-color: rgba(16, 185, 129, 0.2); }
+.presence-badge--away    { box-shadow: var(--glow-red);   border-color: rgba(239, 68, 68, 0.2); }
+.presence-badge--uncertain { box-shadow: var(--glow-amber); border-color: rgba(245, 158, 11, 0.2); }
+
+.presence-badge__icon {
+  position: relative;
+  z-index: 1;
+  font-size: 4rem;
+  line-height: 1;
+  margin-bottom: 12px;
+  transition: transform var(--transition-base);
+}
+
+.presence-badge:hover .presence-badge__icon {
+  transform: scale(1.08);
+}
+
+.presence-badge__label {
+  position: relative;
+  z-index: 1;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+  transition: color var(--transition-slow);
+}
+
+.presence-badge--present .presence-badge__label  { color: var(--green); }
+.presence-badge--away .presence-badge__label     { color: var(--red); }
+.presence-badge--uncertain .presence-badge__label { color: var(--amber); }
+.presence-badge--offline .presence-badge__label   { color: var(--text-muted); }
+
+/* Signal strength tier label */
+.presence-badge__signal-tier {
+  position: relative;
+  z-index: 1;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 4px;
+  transition: color var(--transition-base);
+}
+
+.presence-badge__signal-tier--high   { color: var(--green); }
+.presence-badge__signal-tier--medium { color: var(--amber); }
+.presence-badge__signal-tier--low    { color: var(--red); }
+.presence-badge__signal-tier--unknown { color: var(--text-muted); }
+
+.presence-badge__signal-caption {
+  position: relative;
+  z-index: 1;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  font-style: italic;
+}

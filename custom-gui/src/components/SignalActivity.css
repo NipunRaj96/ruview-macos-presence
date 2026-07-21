@@ -1,0 +1,74 @@
+/* ── SignalActivity ─────────────────────────────────────────── */
+
+.signal-activity {
+  padding: 24px;
+}
+
+.signal-activity__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.signal-activity__title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.signal-activity__current {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.signal-activity__level-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transition: background var(--transition-base);
+}
+
+.signal-activity__level-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transition: color var(--transition-base);
+}
+
+.signal-activity__caption {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+  margin-bottom: 12px;
+  font-style: italic;
+  max-width: 480px;
+}
+
+.signal-activity__chart {
+  width: 100%;
+  height: 180px;
+}
+
+/* Recharts overrides */
+.signal-activity .recharts-cartesian-grid-horizontal line,
+.signal-activity .recharts-cartesian-grid-vertical line {
+  stroke: rgba(255, 255, 255, 0.04);
+}
+
+.signal-activity .recharts-text {
+  fill: var(--text-muted);
+  font-size: 0.65rem;
+  font-family: 'Inter', sans-serif;
+}
+
+.signal-activity__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 180px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}

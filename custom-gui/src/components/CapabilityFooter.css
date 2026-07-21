@@ -1,0 +1,61 @@
+/* ── CapabilityFooter ──────────────────────────────────────── */
+
+.capability-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 24px;
+  background: var(--bg-deep);
+  border-top: 1px solid var(--border-subtle);
+  position: sticky;
+  bottom: 0;
+  z-index: 100;
+}
+
+.capability-footer__text {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.5;
+  max-width: 800px;
+}
+
+.capability-footer__highlight {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.capability-footer__sep {
+  margin: 0 6px;
+  opacity: 0.4;
+}
+
+.capability-footer__caps {
+  display: inline-flex;
+  gap: 6px;
+  margin: 0 2px;
+}
+
+.capability-footer__cap-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.capability-footer__cap-badge--active {
+  background: var(--green-dim);
+  color: var(--green);
+}
+
+.capability-footer__cap-badge--inactive {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-muted);
+  text-decoration: line-through;
+  opacity: 0.6;
+}

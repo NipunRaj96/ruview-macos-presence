@@ -62,7 +62,7 @@ use vital_signs::{VitalSignDetector, VitalSigns};
 
 // ADR-022 Phase 3: Multi-BSSID pipeline integration
 use wifi_densepose_wifiscan::parse_netsh_output as parse_netsh_bssid_output;
-use wifi_densepose_wifiscan::{BssidRegistry, WindowsWifiPipeline};
+use wifi_densepose_wifiscan::{BssidRegistry, WindowsWifiPipeline, adapter::MacosCoreWlanScanner};
 
 // Accuracy sprint: Kalman tracker, multistatic fusion, field model
 use wifi_densepose_signal::ruvsense::field_model::{CalibrationStatus, FieldModel};
@@ -2437,7 +2437,7 @@ async fn windows_wifi_task(state: SharedState, tick_ms: u64) {
     let mut pipeline = WindowsWifiPipeline::new();
 
     info!(
-        "Windows WiFi multi-BSSID pipeline active (tick={}ms, max_bssids=32)",
+        "Local OS WiFi multi-BSSID pipeline active (tick={}ms, max_bssids=32)",
         tick_ms
     );
 
@@ -2449,22 +2449,34 @@ async fn windows_wifi_task(state: SharedState, tick_ms: u64) {
         // NetshBssidScanner is not Send, so we run `netsh` and parse
         // the output inside a blocking closure.
         let bssid_scan_result = tokio::task::spawn_blocking(|| {
-            let output = std::process::Command::new("netsh")
-                .args(["wlan", "show", "networks", "mode=bssid"])
-                .output()
-                .map_err(|e| format!("netsh bssid scan failed: {e}"))?;
+            #[cfg(target_os = "windows")]
+            {
+                let output = std::process::Command::new("netsh")
+                    .args(["wlan", "show", "networks", "mode=bssid"])
+                    .output()
+                    .map_err(|e| format!("netsh bssid scan failed: {e}"))?;
 
-            if !output.status.success() {
-                let stderr = String::from_utf8_lossy(&output.stderr);
-                return Err(format!(
-                    "netsh exited with {}: {}",
-                    output.status,
-                    stderr.trim()
-                ));
+                if !output.status.success() {
+                    let stderr = String::from_utf8_lossy(&output.stderr);
+                    return Err(format!(
+                        "netsh exited with {}: {}",
+                        output.status,
+                        stderr.trim()
+                    ));
+                }
+
+                let stdout = String::from_utf8_lossy(&output.stdout);
+                parse_netsh_bssid_output(&stdout).map_err(|e| format!("parse error: {e}"))
             }
-
-            let stdout = String::from_utf8_lossy(&output.stdout);
-            parse_netsh_bssid_output(&stdout).map_err(|e| format!("parse error: {e}"))
+            #[cfg(target_os = "macos")]
+            {
+                let scanner = MacosCoreWlanScanner::new();
+                scanner.scan_sync().map_err(|e| format!("{:?}", e))
+            }
+            #[cfg(not(any(target_os = "windows", target_os = "macos")))]
+            {
+                Err("Unsupported OS for local WiFi scan".to_string())
+            }
         })
         .await;
 
@@ -2933,6 +2945,12 @@ fn plan_source(requested: &str, esp32_detected: bool, wifi_detected: bool) -> So
         },
         "wifi" => SourcePlan {
             initial_source: "wifi".to_string(),
+            bind_udp: false,
+            run_simulator: false,
+            run_wifi: true,
+        },
+        "macos" => SourcePlan {
+            initial_source: "macos".to_string(),
             bind_udp: false,
             run_simulator: false,
             run_wifi: true,

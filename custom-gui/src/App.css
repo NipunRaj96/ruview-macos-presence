@@ -1,0 +1,56 @@
+/* ── App Layout ───────────────────────────────────────────── */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app__main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto auto;
+  gap: 20px;
+  padding: 24px;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Presence badge spans full width at top */
+.app__presence {
+  grid-column: 1 / -1;
+  animation: slide-up 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* Motion timeline spans full width */
+.app__motion {
+  grid-column: 1 / -1;
+  animation: slide-up 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.08s both;
+}
+
+/* Signal panel and event log side by side */
+.app__signal {
+  animation: slide-up 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.16s both;
+}
+
+.app__events {
+  animation: slide-up 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.24s both;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .app__main {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .app__presence,
+  .app__motion,
+  .app__signal,
+  .app__events {
+    grid-column: 1;
+  }
+}

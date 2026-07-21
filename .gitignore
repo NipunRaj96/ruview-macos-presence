@@ -291,3 +291,13 @@ harness/**/ruvector.db
 # ruvector runtime/hook DB — never tracked (any depth)
 ruvector.db
 **/ruvector.db
+
+# macOS Sensing Test Artifacts
+TEST_REPORT.md
+phase2_ws_log.jsonl
+test_results.json
+ws_sample_frames.json
+scratch/
+*.swp
+*.swo
+*~
